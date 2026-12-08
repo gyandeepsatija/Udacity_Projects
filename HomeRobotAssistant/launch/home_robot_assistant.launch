@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Home Robot Assistant Master Launch File -->
+
+    <!-- Robot parameters -->
+    <param name="/robot/weather_api_key" value="YOUR_OPENWEATHERMAP_API_KEY" />
+    <param name="/robot/maps_api_key" value="YOUR_GOOGLE_MAPS_API_KEY" />
+    <param name="/robot/transit_api_key" value="YOUR_TRANSIT_API_KEY" />
+
+    <!-- Coordinator Node (Central Brain) -->
+    <node name="assistant_coordinator"
+          pkg="home_robot_assistant"
+          type="coordinator_node.py"
+          output="screen">
+        <remap from="robot/status" to="robot/status" />
+    </node>
+
+    <!-- Voice Interface Node -->
+    <node name="voice_interface"
+          pkg="home_robot_assistant"
+          type="voice_interface_node.py"
+          output="screen"
+          launch-prefix="xterm -e">
+        <remap from="robot/voice_command" to="robot/voice_command" />
+        <remap from="robot/voice_response" to="robot/voice_response" />
+    </node>
+
+    <!-- External Services -->
+
+    <!-- Weather Service Node -->
+    <node name="weather_service"
+          pkg="home_robot_assistant"
+          type="weather_service_node.py"
+          output="screen">
+        <remap from="robot/weather_request" to="robot/weather_request" />
+        <remap from="robot/voice_response" to="robot/voice_response" />
+    </node>
+
+    <!-- Transit Service Node -->
+    <node name="transit_service"
+          pkg="home_robot_assistant"
+          type="transit_service_node.py"
+          output="screen">
+        <remap from="robot/transit_request" to="robot/transit_request" />
+        <remap from="robot/voice_response" to="robot/voice_response" />
+    </node>
+
+    <!-- Trip Planning Service Node -->
+    <node name="trip_planning_service"
+          pkg="home_robot_assistant"
+          type="trip_planning_service_node.py"
+          output="screen">
+        <remap from="robot/trip_request" to="robot/trip_request" />
+        <remap from="robot/voice_response" to="robot/voice_response" />
+    </node>
+
+    <!-- Notes and Reminders Service Node -->
+    <node name="notes_reminder_service"
+          pkg="home_robot_assistant"
+          type="notes_reminder_node.py"
+          output="screen">
+        <remap from="robot/notes_command" to="robot/notes_command" />
+        <remap from="robot/voice_response" to="robot/voice_response" />
+    </node>
+
+    <!-- Optional: Web Dashboard Server -->
+    <!-- Uncomment to enable web interface on port 5000 -->
+    <!--
+    <node name="web_dashboard"
+          pkg="home_robot_assistant"
+          type="web_server.py"
+          output="screen"
+          launch-prefix="xterm -e">
+        <param name="port" value="5000" />
+    </node>
+    -->
+
+    <!-- RViz Visualization (Optional) -->
+    <!-- For visualizing robot state and navigation -->
+    <!--
+    <node name="rviz"
+          pkg="rviz"
+          type="rviz"
+          args="-d $(find home_robot_assistant)/rviz/robot.rviz"
+          output="screen" />
+    -->
+
+</launch>

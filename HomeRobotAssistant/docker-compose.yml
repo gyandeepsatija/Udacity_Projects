@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  # ROS Master (roscore)
+  rosmaster:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_rosmaster
+    command: roscore
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=rosmaster
+    ports:
+      - "11311:11311"
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Coordinator Node
+  coordinator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_coordinator
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && rosrun home_robot_assistant coordinator_node.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=coordinator
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Weather Service
+  weather_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_weather
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && rosrun home_robot_assistant weather_service_node.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=weather_service
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Transit Service
+  transit_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_transit
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && rosrun home_robot_assistant transit_service_node.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=transit_service
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Trip Planning Service
+  trip_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_trip
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && rosrun home_robot_assistant trip_planning_service_node.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=trip_service
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Notes & Reminders Service
+  notes_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_notes
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && cd /home/robot/catkin_ws/src/home_robot_assistant && rosrun home_robot_assistant notes_reminder_node.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=notes_service
+      - PYTHONPATH=/home/robot/catkin_ws/src/home_robot_assistant/src
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+  # Web Dashboard
+  web_dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home_robot_web
+    command: bash -c "source /opt/ros/noetic/setup.bash && source /home/robot/catkin_ws/devel/setup.bash && python3 /home/robot/catkin_ws/src/home_robot_assistant/src/interface/web_server.py"
+    environment:
+      - ROS_MASTER_URI=http://rosmaster:11311
+      - ROS_HOSTNAME=web_dashboard
+      - PYTHONPATH=/home/robot/catkin_ws/src/home_robot_assistant/src
+    ports:
+      - "5000:5000"
+    depends_on:
+      - rosmaster
+    networks:
+      - robot_network
+    volumes:
+      - robot_home:/home/robot/.homebot
+    stdin_open: true
+    tty: true
+
+networks:
+  robot_network:
+    driver: bridge
+
+volumes:
+  robot_home:
+    driver: local

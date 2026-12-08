@@ -1,0 +1,145 @@
+# Home Robot Assistant Configuration
+
+# API Keys
+api_keys:
+  weather:
+    provider: "openweathermap"
+    key: "YOUR_OPENWEATHERMAP_API_KEY"
+    url: "https://api.openweathermap.org"
+
+  maps:
+    provider: "google_maps"
+    key: "YOUR_GOOGLE_MAPS_API_KEY"
+    url: "https://maps.googleapis.com"
+
+  transit:
+    provider: "google_transit"
+    key: "YOUR_TRANSIT_API_KEY"
+    url: "https://maps.googleapis.com"
+
+# Robot Location Settings
+location:
+  home:
+    latitude: 40.7128
+    longitude: -74.0060
+    name: "New York, NY"
+
+  # Predefined locations for object fetching
+  object_locations:
+    bedroom:
+      x: 2.5
+      y: 3.2
+      objects: ["charger", "phone", "remote"]
+
+    kitchen:
+      x: 0.5
+      y: 1.2
+      objects: ["water", "snacks", "utensils"]
+
+    living_room:
+      x: 1.5
+      y: 2.0
+      objects: ["remote", "books", "blanket"]
+
+    office:
+      x: 3.5
+      y: 1.5
+      objects: ["charger", "documents", "glasses"]
+
+# Robot Settings
+robot:
+  name: "HomeBot"
+  type: "TurtleBot"
+  max_speed: 0.5  # m/s
+  battery_warning_level: 20  # percent
+
+  # Navigation settings
+  navigation:
+    enable_slam: true
+    enable_amcl: true
+    map_frame: "map"
+    base_frame: "base_link"
+
+# Voice Interface Settings
+voice:
+  enabled: true
+  language: "en-US"
+
+  # Speech-to-text settings
+  speech_recognition:
+    engine: "google"
+    timeout: 10  # seconds
+    phrase_time_limit: 5  # seconds
+
+  # Text-to-speech settings
+  text_to_speech:
+    engine: "pyttsx3"
+    voice_rate: 150  # words per minute
+    voice_volume: 0.8
+
+    # Available voices (varies by OS)
+    voices:
+      default: "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_DAVID_11.0"
+
+# Web Dashboard Settings
+web:
+  enabled: true
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+
+  # Dashboard refresh rates
+  refresh_rates:
+    status: 1000  # milliseconds
+    responses: 2000
+    reminders: 5000
+
+# Database Settings
+database:
+  notes:
+    path: "~/.homebot/notes.db"
+    backup_enabled: true
+    backup_frequency: "daily"
+
+# Service Cache Settings
+cache:
+  weather:
+    duration: 1800  # 30 minutes in seconds
+
+  transit:
+    duration: 900   # 15 minutes in seconds
+
+  trip:
+    duration: 1800  # 30 minutes in seconds
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  files:
+    main: "~/.homebot/logs/robot.log"
+    coordinator: "~/.homebot/logs/coordinator.log"
+    services: "~/.homebot/logs/services.log"
+
+# Feature Flags
+features:
+  voice_control: true
+  web_dashboard: true
+  weather_service: true
+  transit_service: true
+  trip_planning: true
+  notes_reminders: true
+  object_fetching: true
+
+# Reminder Settings
+reminders:
+  check_frequency: 10  # seconds
+  notification_repeat: 3  # times
+  notification_interval: 60  # seconds between repeats
+
+# Security Settings
+security:
+  enable_authentication: false
+  allow_remote_access: false
+  https_enabled: false

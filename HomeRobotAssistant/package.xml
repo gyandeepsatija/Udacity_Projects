@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>home_robot_assistant</name>
+  <version>0.1.0</version>
+  <description>
+    Home Robot Assistant - A complete autonomous home robot system with object fetching,
+    weather updates, transit information, trip planning, notes management, and reminders.
+  </description>
+
+  <maintainer email="your_email@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <url type="repository">https://github.com/yourusername/home-robot-assistant</url>
+  <url type="bugtracker">https://github.com/yourusername/home-robot-assistant/issues</url>
+
+  <author email="your_email@example.com">Your Name</author>
+
+  <!-- Build dependencies -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+
+  <!-- Runtime dependencies -->
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-rospy</exec_depend>
+  <exec_depend>python3-std-msgs</exec_depend>
+
+  <!-- Python package dependencies (pip) -->
+  <!-- These should also be in requirements.txt -->
+  <exec_depend>python3-requests</exec_depend>
+  <exec_depend>python3-flask</exec_depend>
+
+  <!-- Optional dependencies -->
+  <exec_depend>turtlebot-gazebo</exec_depend>
+  <exec_depend>rviz</exec_depend>
+
+  <!-- Build documentation -->
+  <buildtool_depend>catkin</buildtool_depend>
+</package>
